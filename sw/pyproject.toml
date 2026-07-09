@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "argus130"
+version = "0.1.0"
+description = "Argus-130 SKY130 YOLO accelerator — golden model, quantizer, descriptor compiler"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+# The real-model quantization path (Phase 1 follow-up) adds these; kept optional
+# so the bit-exact golden model + compiler run with numpy alone.
+[project.optional-dependencies]
+quant = ["onnx>=1.15", "onnxruntime>=1.17"]
+torch = ["torch>=2.1", "ultralytics>=8.1"]
+dev = ["pytest>=7"]
+
+[tool.setuptools]
+packages = ["argus"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

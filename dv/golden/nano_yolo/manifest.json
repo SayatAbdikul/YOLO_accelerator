@@ -1,0 +1,206 @@
+{
+  "graph": "nano_yolo",
+  "outputs": [
+    "head_s",
+    "head_l"
+  ],
+  "layers": [
+    {
+      "name": "conv1",
+      "op": "CONV",
+      "inputs": [
+        "input"
+      ],
+      "shape": [
+        1,
+        8,
+        32,
+        32
+      ],
+      "scale": 0.01630893589758277,
+      "zero_point": -106
+    },
+    {
+      "name": "pool1",
+      "op": "MAXPOOL",
+      "inputs": [
+        "conv1"
+      ],
+      "shape": [
+        1,
+        8,
+        16,
+        16
+      ],
+      "scale": 0.01630893589758277,
+      "zero_point": -106
+    },
+    {
+      "name": "conv2",
+      "op": "CONV",
+      "inputs": [
+        "pool1"
+      ],
+      "shape": [
+        1,
+        16,
+        16,
+        16
+      ],
+      "scale": 0.018058099080137377,
+      "zero_point": -104
+    },
+    {
+      "name": "pool2",
+      "op": "MAXPOOL",
+      "inputs": [
+        "conv2"
+      ],
+      "shape": [
+        1,
+        16,
+        8,
+        8
+      ],
+      "scale": 0.018058099080137377,
+      "zero_point": -104
+    },
+    {
+      "name": "conv3",
+      "op": "CONV",
+      "inputs": [
+        "pool2"
+      ],
+      "shape": [
+        1,
+        32,
+        8,
+        8
+      ],
+      "scale": 0.021065523394022442,
+      "zero_point": -101
+    },
+    {
+      "name": "conv3r",
+      "op": "CONV",
+      "inputs": [
+        "conv3"
+      ],
+      "shape": [
+        1,
+        32,
+        8,
+        8
+      ],
+      "scale": 0.03569393094343449,
+      "zero_point": -102
+    },
+    {
+      "name": "add1",
+      "op": "ELTADD",
+      "inputs": [
+        "conv3",
+        "conv3r"
+      ],
+      "shape": [
+        1,
+        32,
+        8,
+        8
+      ],
+      "scale": 0.05259263547083585,
+      "zero_point": -104
+    },
+    {
+      "name": "conv4",
+      "op": "CONV",
+      "inputs": [
+        "add1"
+      ],
+      "shape": [
+        1,
+        16,
+        8,
+        8
+      ],
+      "scale": 0.019255563993140296,
+      "zero_point": -100
+    },
+    {
+      "name": "up1",
+      "op": "UPSAMPLE",
+      "inputs": [
+        "conv4"
+      ],
+      "shape": [
+        1,
+        16,
+        16,
+        16
+      ],
+      "scale": 0.019255563993140296,
+      "zero_point": -100
+    },
+    {
+      "name": "cc1",
+      "op": "CONCAT",
+      "inputs": [
+        "up1",
+        "conv2"
+      ],
+      "shape": [
+        1,
+        32,
+        16,
+        16
+      ],
+      "scale": 0.019255563993140296,
+      "zero_point": -100
+    },
+    {
+      "name": "conv5",
+      "op": "CONV",
+      "inputs": [
+        "cc1"
+      ],
+      "shape": [
+        1,
+        16,
+        16,
+        16
+      ],
+      "scale": 0.02968502956219221,
+      "zero_point": -97
+    },
+    {
+      "name": "head_s",
+      "op": "CONV",
+      "inputs": [
+        "add1"
+      ],
+      "shape": [
+        1,
+        21,
+        8,
+        8
+      ],
+      "scale": 0.04255058670512865,
+      "zero_point": 13
+    },
+    {
+      "name": "head_l",
+      "op": "CONV",
+      "inputs": [
+        "conv5"
+      ],
+      "shape": [
+        1,
+        21,
+        16,
+        16
+      ],
+      "scale": 0.026757281710766894,
+      "zero_point": -35
+    }
+  ]
+}

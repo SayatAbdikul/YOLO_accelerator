@@ -1,0 +1,541 @@
+{
+  "graph": "yolov4_tiny",
+  "outputs": [
+    "conv2d_17",
+    "conv2d_20"
+  ],
+  "layers": [
+    {
+      "name": "StatefulPartitionedCall_model_tf_nn_leaky_relu_LeakyRelu_0",
+      "op": "CONV",
+      "inputs": [
+        "input_1"
+      ],
+      "shape": [
+        1,
+        32,
+        208,
+        208
+      ],
+      "scale": 0.14190426807777554,
+      "zero_point": -96
+    },
+    {
+      "name": "StatefulPartitionedCall_model_tf_nn_leaky_relu_1_LeakyRelu_0",
+      "op": "CONV",
+      "inputs": [
+        "StatefulPartitionedCall_model_tf_nn_leaky_relu_LeakyRelu_0"
+      ],
+      "shape": [
+        1,
+        64,
+        104,
+        104
+      ],
+      "scale": 0.16305101058062385,
+      "zero_point": -90
+    },
+    {
+      "name": "StatefulPartitionedCall_model_tf_nn_leaky_relu_2_LeakyRelu_0",
+      "op": "CONV",
+      "inputs": [
+        "StatefulPartitionedCall_model_tf_nn_leaky_relu_1_LeakyRelu_0"
+      ],
+      "shape": [
+        1,
+        64,
+        104,
+        104
+      ],
+      "scale": 0.09473581501081878,
+      "zero_point": -76
+    },
+    {
+      "name": "StatefulPartitionedCall_model_conv2d_3_Conv2D__38_0",
+      "op": "SLICE",
+      "inputs": [
+        "StatefulPartitionedCall_model_tf_nn_leaky_relu_2_LeakyRelu_0"
+      ],
+      "shape": [
+        1,
+        32,
+        104,
+        104
+      ],
+      "scale": 0.09473581501081878,
+      "zero_point": -76
+    },
+    {
+      "name": "StatefulPartitionedCall_model_tf_nn_leaky_relu_3_LeakyRelu_0",
+      "op": "CONV",
+      "inputs": [
+        "StatefulPartitionedCall_model_conv2d_3_Conv2D__38_0"
+      ],
+      "shape": [
+        1,
+        32,
+        104,
+        104
+      ],
+      "scale": 0.08229697638866948,
+      "zero_point": -94
+    },
+    {
+      "name": "StatefulPartitionedCall_model_tf_nn_leaky_relu_4_LeakyRelu_0",
+      "op": "CONV",
+      "inputs": [
+        "StatefulPartitionedCall_model_tf_nn_leaky_relu_3_LeakyRelu_0"
+      ],
+      "shape": [
+        1,
+        32,
+        104,
+        104
+      ],
+      "scale": 0.08952550140081668,
+      "zero_point": -100
+    },
+    {
+      "name": "StatefulPartitionedCall_model_tf_concat_concat_0",
+      "op": "CONCAT",
+      "inputs": [
+        "StatefulPartitionedCall_model_tf_nn_leaky_relu_4_LeakyRelu_0",
+        "StatefulPartitionedCall_model_tf_nn_leaky_relu_3_LeakyRelu_0"
+      ],
+      "shape": [
+        1,
+        64,
+        104,
+        104
+      ],
+      "scale": 0.09048253134185193,
+      "zero_point": -97
+    },
+    {
+      "name": "StatefulPartitionedCall_model_tf_nn_leaky_relu_5_LeakyRelu_0",
+      "op": "CONV",
+      "inputs": [
+        "StatefulPartitionedCall_model_tf_concat_concat_0"
+      ],
+      "shape": [
+        1,
+        64,
+        104,
+        104
+      ],
+      "scale": 0.096826452367446,
+      "zero_point": -87
+    },
+    {
+      "name": "StatefulPartitionedCall_model_tf_concat_1_concat_0",
+      "op": "CONCAT",
+      "inputs": [
+        "StatefulPartitionedCall_model_tf_nn_leaky_relu_2_LeakyRelu_0",
+        "StatefulPartitionedCall_model_tf_nn_leaky_relu_5_LeakyRelu_0"
+      ],
+      "shape": [
+        1,
+        128,
+        104,
+        104
+      ],
+      "scale": 0.1006053326176662,
+      "zero_point": -79
+    },
+    {
+      "name": "StatefulPartitionedCall_model_max_pooling2d_MaxPool_0",
+      "op": "MAXPOOL",
+      "inputs": [
+        "StatefulPartitionedCall_model_tf_concat_1_concat_0"
+      ],
+      "shape": [
+        1,
+        128,
+        52,
+        52
+      ],
+      "scale": 0.1006053326176662,
+      "zero_point": -79
+    },
+    {
+      "name": "StatefulPartitionedCall_model_tf_nn_leaky_relu_6_LeakyRelu_0",
+      "op": "CONV",
+      "inputs": [
+        "StatefulPartitionedCall_model_max_pooling2d_MaxPool_0"
+      ],
+      "shape": [
+        1,
+        128,
+        52,
+        52
+      ],
+      "scale": 0.0627258581273696,
+      "zero_point": -94
+    },
+    {
+      "name": "StatefulPartitionedCall_model_conv2d_7_Conv2D__74_0",
+      "op": "SLICE",
+      "inputs": [
+        "StatefulPartitionedCall_model_tf_nn_leaky_relu_6_LeakyRelu_0"
+      ],
+      "shape": [
+        1,
+        64,
+        52,
+        52
+      ],
+      "scale": 0.0627258581273696,
+      "zero_point": -94
+    },
+    {
+      "name": "StatefulPartitionedCall_model_tf_nn_leaky_relu_7_LeakyRelu_0",
+      "op": "CONV",
+      "inputs": [
+        "StatefulPartitionedCall_model_conv2d_7_Conv2D__74_0"
+      ],
+      "shape": [
+        1,
+        64,
+        52,
+        52
+      ],
+      "scale": 0.09886337355071423,
+      "zero_point": -108
+    },
+    {
+      "name": "StatefulPartitionedCall_model_tf_nn_leaky_relu_8_LeakyRelu_0",
+      "op": "CONV",
+      "inputs": [
+        "StatefulPartitionedCall_model_tf_nn_leaky_relu_7_LeakyRelu_0"
+      ],
+      "shape": [
+        1,
+        64,
+        52,
+        52
+      ],
+      "scale": 0.08317323525746663,
+      "zero_point": -108
+    },
+    {
+      "name": "StatefulPartitionedCall_model_tf_concat_2_concat_0",
+      "op": "CONCAT",
+      "inputs": [
+        "StatefulPartitionedCall_model_tf_nn_leaky_relu_8_LeakyRelu_0",
+        "StatefulPartitionedCall_model_tf_nn_leaky_relu_7_LeakyRelu_0"
+      ],
+      "shape": [
+        1,
+        128,
+        52,
+        52
+      ],
+      "scale": 0.09886337355071423,
+      "zero_point": -108
+    },
+    {
+      "name": "StatefulPartitionedCall_model_tf_nn_leaky_relu_9_LeakyRelu_0",
+      "op": "CONV",
+      "inputs": [
+        "StatefulPartitionedCall_model_tf_concat_2_concat_0"
+      ],
+      "shape": [
+        1,
+        128,
+        52,
+        52
+      ],
+      "scale": 0.08563710848490397,
+      "zero_point": -92
+    },
+    {
+      "name": "StatefulPartitionedCall_model_tf_concat_3_concat_0",
+      "op": "CONCAT",
+      "inputs": [
+        "StatefulPartitionedCall_model_tf_nn_leaky_relu_6_LeakyRelu_0",
+        "StatefulPartitionedCall_model_tf_nn_leaky_relu_9_LeakyRelu_0"
+      ],
+      "shape": [
+        1,
+        256,
+        52,
+        52
+      ],
+      "scale": 0.08563710848490397,
+      "zero_point": -92
+    },
+    {
+      "name": "StatefulPartitionedCall_model_max_pooling2d_1_MaxPool_0",
+      "op": "MAXPOOL",
+      "inputs": [
+        "StatefulPartitionedCall_model_tf_concat_3_concat_0"
+      ],
+      "shape": [
+        1,
+        256,
+        26,
+        26
+      ],
+      "scale": 0.08563710848490397,
+      "zero_point": -92
+    },
+    {
+      "name": "StatefulPartitionedCall_model_tf_nn_leaky_relu_10_LeakyRelu_0",
+      "op": "CONV",
+      "inputs": [
+        "StatefulPartitionedCall_model_max_pooling2d_1_MaxPool_0"
+      ],
+      "shape": [
+        1,
+        256,
+        26,
+        26
+      ],
+      "scale": 0.06262449283225864,
+      "zero_point": -96
+    },
+    {
+      "name": "StatefulPartitionedCall_model_conv2d_11_Conv2D__110_0",
+      "op": "SLICE",
+      "inputs": [
+        "StatefulPartitionedCall_model_tf_nn_leaky_relu_10_LeakyRelu_0"
+      ],
+      "shape": [
+        1,
+        128,
+        26,
+        26
+      ],
+      "scale": 0.06262449283225864,
+      "zero_point": -96
+    },
+    {
+      "name": "StatefulPartitionedCall_model_tf_nn_leaky_relu_11_LeakyRelu_0",
+      "op": "CONV",
+      "inputs": [
+        "StatefulPartitionedCall_model_conv2d_11_Conv2D__110_0"
+      ],
+      "shape": [
+        1,
+        128,
+        26,
+        26
+      ],
+      "scale": 0.09900708432291068,
+      "zero_point": -114
+    },
+    {
+      "name": "StatefulPartitionedCall_model_tf_nn_leaky_relu_12_LeakyRelu_0",
+      "op": "CONV",
+      "inputs": [
+        "StatefulPartitionedCall_model_tf_nn_leaky_relu_11_LeakyRelu_0"
+      ],
+      "shape": [
+        1,
+        128,
+        26,
+        26
+      ],
+      "scale": 0.09273587769153072,
+      "zero_point": -107
+    },
+    {
+      "name": "StatefulPartitionedCall_model_tf_concat_4_concat_0",
+      "op": "CONCAT",
+      "inputs": [
+        "StatefulPartitionedCall_model_tf_nn_leaky_relu_12_LeakyRelu_0",
+        "StatefulPartitionedCall_model_tf_nn_leaky_relu_11_LeakyRelu_0"
+      ],
+      "shape": [
+        1,
+        256,
+        26,
+        26
+      ],
+      "scale": 0.10095230177337049,
+      "zero_point": -109
+    },
+    {
+      "name": "StatefulPartitionedCall_model_tf_nn_leaky_relu_13_LeakyRelu_0",
+      "op": "CONV",
+      "inputs": [
+        "StatefulPartitionedCall_model_tf_concat_4_concat_0"
+      ],
+      "shape": [
+        1,
+        256,
+        26,
+        26
+      ],
+      "scale": 0.10299393429475671,
+      "zero_point": -107
+    },
+    {
+      "name": "StatefulPartitionedCall_model_tf_concat_5_concat_0",
+      "op": "CONCAT",
+      "inputs": [
+        "StatefulPartitionedCall_model_tf_nn_leaky_relu_10_LeakyRelu_0",
+        "StatefulPartitionedCall_model_tf_nn_leaky_relu_13_LeakyRelu_0"
+      ],
+      "shape": [
+        1,
+        512,
+        26,
+        26
+      ],
+      "scale": 0.10299393429475671,
+      "zero_point": -107
+    },
+    {
+      "name": "StatefulPartitionedCall_model_max_pooling2d_2_MaxPool_0",
+      "op": "MAXPOOL",
+      "inputs": [
+        "StatefulPartitionedCall_model_tf_concat_5_concat_0"
+      ],
+      "shape": [
+        1,
+        512,
+        13,
+        13
+      ],
+      "scale": 0.10299393429475671,
+      "zero_point": -107
+    },
+    {
+      "name": "StatefulPartitionedCall_model_tf_nn_leaky_relu_14_LeakyRelu_0",
+      "op": "CONV",
+      "inputs": [
+        "StatefulPartitionedCall_model_max_pooling2d_2_MaxPool_0"
+      ],
+      "shape": [
+        1,
+        512,
+        13,
+        13
+      ],
+      "scale": 0.05516857165916293,
+      "zero_point": -93
+    },
+    {
+      "name": "StatefulPartitionedCall_model_tf_nn_leaky_relu_15_LeakyRelu_0",
+      "op": "CONV",
+      "inputs": [
+        "StatefulPartitionedCall_model_tf_nn_leaky_relu_14_LeakyRelu_0"
+      ],
+      "shape": [
+        1,
+        256,
+        13,
+        13
+      ],
+      "scale": 0.06805680873347264,
+      "zero_point": -83
+    },
+    {
+      "name": "StatefulPartitionedCall_model_tf_nn_leaky_relu_17_LeakyRelu_0",
+      "op": "CONV",
+      "inputs": [
+        "StatefulPartitionedCall_model_tf_nn_leaky_relu_15_LeakyRelu_0"
+      ],
+      "shape": [
+        1,
+        128,
+        13,
+        13
+      ],
+      "scale": 0.06146186146081663,
+      "zero_point": -103
+    },
+    {
+      "name": "StatefulPartitionedCall_model_tf_nn_leaky_relu_16_LeakyRelu_0",
+      "op": "CONV",
+      "inputs": [
+        "StatefulPartitionedCall_model_tf_nn_leaky_relu_15_LeakyRelu_0"
+      ],
+      "shape": [
+        1,
+        512,
+        13,
+        13
+      ],
+      "scale": 0.1374613733852611,
+      "zero_point": -109
+    },
+    {
+      "name": "conv2d_17",
+      "op": "CONV",
+      "inputs": [
+        "StatefulPartitionedCall_model_tf_nn_leaky_relu_16_LeakyRelu_0"
+      ],
+      "shape": [
+        1,
+        255,
+        13,
+        13
+      ],
+      "scale": 0.21135951023475796,
+      "zero_point": 35
+    },
+    {
+      "name": "Resize__166_0",
+      "op": "UPSAMPLE",
+      "inputs": [
+        "StatefulPartitionedCall_model_tf_nn_leaky_relu_17_LeakyRelu_0"
+      ],
+      "shape": [
+        1,
+        128,
+        26,
+        26
+      ],
+      "scale": 0.06146186146081663,
+      "zero_point": -103
+    },
+    {
+      "name": "StatefulPartitionedCall_model_tf_concat_6_concat_0",
+      "op": "CONCAT",
+      "inputs": [
+        "Resize__166_0",
+        "StatefulPartitionedCall_model_tf_nn_leaky_relu_13_LeakyRelu_0"
+      ],
+      "shape": [
+        1,
+        384,
+        26,
+        26
+      ],
+      "scale": 0.10299393429475671,
+      "zero_point": -107
+    },
+    {
+      "name": "StatefulPartitionedCall_model_tf_nn_leaky_relu_18_LeakyRelu_0",
+      "op": "CONV",
+      "inputs": [
+        "StatefulPartitionedCall_model_tf_concat_6_concat_0"
+      ],
+      "shape": [
+        1,
+        256,
+        26,
+        26
+      ],
+      "scale": 0.07748529303307626,
+      "zero_point": -92
+    },
+    {
+      "name": "conv2d_20",
+      "op": "CONV",
+      "inputs": [
+        "StatefulPartitionedCall_model_tf_nn_leaky_relu_18_LeakyRelu_0"
+      ],
+      "shape": [
+        1,
+        255,
+        26,
+        26
+      ],
+      "scale": 0.1625149558572208,
+      "zero_point": 61
+    }
+  ]
+}

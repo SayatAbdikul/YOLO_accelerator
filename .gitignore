@@ -1,0 +1,49 @@
+# Simulation artifacts
+*.vcd
+*.fst
+*.wlf
+sim_build/
+obj_dir/
+*.out
+*.vvp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# OpenLane / OpenROAD / physical design
+runs/
+*.def.gz
+*.odb
+*.rpt
+results/
+logs/
+
+# Large model / data blobs (track via pointers, not in git)
+*.pt
+*.onnx
+*.weights
+model/calib/
+*.bin
+*.gds
+*.gds.gz
+
+# Build outputs (compiled descriptors / weight blobs / memmaps — reproducible)
+build/
+
+# Large real-model golden vectors (regenerate via scripts/import_*.py).
+# The small per-layer manifest (shapes + QParams) is kept; the .npz tensors are not.
+dv/golden/tiny_yolov3/*.npz
+dv/golden/yolov4_tiny/*.npz
+
+# RTL unit-test vectors (regenerate via dv/export_vectors.py from the oracle).
+dv/unit/vectors/
+
+# Editor / OS
+.DS_Store
+*.swp
+*.log

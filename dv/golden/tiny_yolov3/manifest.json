@@ -1,0 +1,325 @@
+{
+  "graph": "tiny_yolov3",
+  "outputs": [
+    "convolution_output1",
+    "convolution_output"
+  ],
+  "layers": [
+    {
+      "name": "model_1_leaky_re_lu_1_LeakyRelu_0",
+      "op": "CONV",
+      "inputs": [
+        "input_1"
+      ],
+      "shape": [
+        1,
+        16,
+        416,
+        416
+      ],
+      "scale": 0.2436081474902583,
+      "zero_point": -105
+    },
+    {
+      "name": "model_1_leaky_re_lu_1_LeakyRelu_0_pooling0",
+      "op": "MAXPOOL",
+      "inputs": [
+        "model_1_leaky_re_lu_1_LeakyRelu_0"
+      ],
+      "shape": [
+        1,
+        16,
+        208,
+        208
+      ],
+      "scale": 0.2436081474902583,
+      "zero_point": -105
+    },
+    {
+      "name": "model_1_leaky_re_lu_2_LeakyRelu_0",
+      "op": "CONV",
+      "inputs": [
+        "model_1_leaky_re_lu_1_LeakyRelu_0_pooling0"
+      ],
+      "shape": [
+        1,
+        32,
+        208,
+        208
+      ],
+      "scale": 0.19096179662966262,
+      "zero_point": -75
+    },
+    {
+      "name": "model_1_leaky_re_lu_2_LeakyRelu_0_pooling0",
+      "op": "MAXPOOL",
+      "inputs": [
+        "model_1_leaky_re_lu_2_LeakyRelu_0"
+      ],
+      "shape": [
+        1,
+        32,
+        104,
+        104
+      ],
+      "scale": 0.19096179662966262,
+      "zero_point": -75
+    },
+    {
+      "name": "model_1_leaky_re_lu_3_LeakyRelu_0",
+      "op": "CONV",
+      "inputs": [
+        "model_1_leaky_re_lu_2_LeakyRelu_0_pooling0"
+      ],
+      "shape": [
+        1,
+        64,
+        104,
+        104
+      ],
+      "scale": 0.14381998286527745,
+      "zero_point": -88
+    },
+    {
+      "name": "model_1_leaky_re_lu_3_LeakyRelu_0_pooling0",
+      "op": "MAXPOOL",
+      "inputs": [
+        "model_1_leaky_re_lu_3_LeakyRelu_0"
+      ],
+      "shape": [
+        1,
+        64,
+        52,
+        52
+      ],
+      "scale": 0.14381998286527745,
+      "zero_point": -88
+    },
+    {
+      "name": "model_1_leaky_re_lu_4_LeakyRelu_0",
+      "op": "CONV",
+      "inputs": [
+        "model_1_leaky_re_lu_3_LeakyRelu_0_pooling0"
+      ],
+      "shape": [
+        1,
+        128,
+        52,
+        52
+      ],
+      "scale": 0.09274354074515548,
+      "zero_point": -89
+    },
+    {
+      "name": "model_1_leaky_re_lu_4_LeakyRelu_0_pooling0",
+      "op": "MAXPOOL",
+      "inputs": [
+        "model_1_leaky_re_lu_4_LeakyRelu_0"
+      ],
+      "shape": [
+        1,
+        128,
+        26,
+        26
+      ],
+      "scale": 0.09274354074515548,
+      "zero_point": -89
+    },
+    {
+      "name": "model_1_leaky_re_lu_5_LeakyRelu_0",
+      "op": "CONV",
+      "inputs": [
+        "model_1_leaky_re_lu_4_LeakyRelu_0_pooling0"
+      ],
+      "shape": [
+        1,
+        256,
+        26,
+        26
+      ],
+      "scale": 0.08687654663534726,
+      "zero_point": -100
+    },
+    {
+      "name": "model_1_leaky_re_lu_5_LeakyRelu_0_pooling0",
+      "op": "MAXPOOL",
+      "inputs": [
+        "model_1_leaky_re_lu_5_LeakyRelu_0"
+      ],
+      "shape": [
+        1,
+        256,
+        13,
+        13
+      ],
+      "scale": 0.08687654663534726,
+      "zero_point": -100
+    },
+    {
+      "name": "model_1_leaky_re_lu_6_LeakyRelu_0",
+      "op": "CONV",
+      "inputs": [
+        "model_1_leaky_re_lu_5_LeakyRelu_0_pooling0"
+      ],
+      "shape": [
+        1,
+        512,
+        13,
+        13
+      ],
+      "scale": 0.06809444520987716,
+      "zero_point": -103
+    },
+    {
+      "name": "model_1_leaky_re_lu_6_LeakyRelu_0_pooling0",
+      "op": "MAXPOOL",
+      "inputs": [
+        "model_1_leaky_re_lu_6_LeakyRelu_0"
+      ],
+      "shape": [
+        1,
+        512,
+        13,
+        13
+      ],
+      "scale": 0.06809444520987716,
+      "zero_point": -103
+    },
+    {
+      "name": "model_1_leaky_re_lu_7_LeakyRelu_0",
+      "op": "CONV",
+      "inputs": [
+        "model_1_leaky_re_lu_6_LeakyRelu_0_pooling0"
+      ],
+      "shape": [
+        1,
+        1024,
+        13,
+        13
+      ],
+      "scale": 0.24506922142178406,
+      "zero_point": -98
+    },
+    {
+      "name": "model_1_leaky_re_lu_8_LeakyRelu_0",
+      "op": "CONV",
+      "inputs": [
+        "model_1_leaky_re_lu_7_LeakyRelu_0"
+      ],
+      "shape": [
+        1,
+        256,
+        13,
+        13
+      ],
+      "scale": 0.05886386001811308,
+      "zero_point": -100
+    },
+    {
+      "name": "model_1_leaky_re_lu_10_LeakyRelu_0",
+      "op": "CONV",
+      "inputs": [
+        "model_1_leaky_re_lu_8_LeakyRelu_0"
+      ],
+      "shape": [
+        1,
+        128,
+        13,
+        13
+      ],
+      "scale": 0.05443493197945987,
+      "zero_point": -100
+    },
+    {
+      "name": "model_1_leaky_re_lu_10_LeakyRelu_0_permuted_upsampled",
+      "op": "UPSAMPLE",
+      "inputs": [
+        "model_1_leaky_re_lu_10_LeakyRelu_0"
+      ],
+      "shape": [
+        1,
+        128,
+        26,
+        26
+      ],
+      "scale": 0.05443493197945987,
+      "zero_point": -100
+    },
+    {
+      "name": "model_1_concatenate_1_concat_0",
+      "op": "CONCAT",
+      "inputs": [
+        "model_1_leaky_re_lu_10_LeakyRelu_0_permuted_upsampled",
+        "model_1_leaky_re_lu_5_LeakyRelu_0"
+      ],
+      "shape": [
+        1,
+        384,
+        26,
+        26
+      ],
+      "scale": 0.08687654663534726,
+      "zero_point": -100
+    },
+    {
+      "name": "model_1_leaky_re_lu_9_LeakyRelu_0",
+      "op": "CONV",
+      "inputs": [
+        "model_1_leaky_re_lu_8_LeakyRelu_0"
+      ],
+      "shape": [
+        1,
+        512,
+        13,
+        13
+      ],
+      "scale": 0.06488929963579365,
+      "zero_point": -102
+    },
+    {
+      "name": "model_1_leaky_re_lu_11_LeakyRelu_0",
+      "op": "CONV",
+      "inputs": [
+        "model_1_concatenate_1_concat_0"
+      ],
+      "shape": [
+        1,
+        256,
+        26,
+        26
+      ],
+      "scale": 0.06602280046425614,
+      "zero_point": -102
+    },
+    {
+      "name": "convolution_output1",
+      "op": "CONV",
+      "inputs": [
+        "model_1_leaky_re_lu_9_LeakyRelu_0"
+      ],
+      "shape": [
+        1,
+        255,
+        13,
+        13
+      ],
+      "scale": 0.1812501121969784,
+      "zero_point": 61
+    },
+    {
+      "name": "convolution_output",
+      "op": "CONV",
+      "inputs": [
+        "model_1_leaky_re_lu_11_LeakyRelu_0"
+      ],
+      "shape": [
+        1,
+        255,
+        26,
+        26
+      ],
+      "scale": 0.1522899627685547,
+      "zero_point": 65
+    }
+  ]
+}
